@@ -31,7 +31,7 @@ body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;background:var(--bg);
 footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px}
 
 /* Tampilan Sub-Halaman (Muncul Saat Diklik) */
-#menuutama,#pendaftaran,#datadasar,#dataanggota,#datakomoditas,#hasildatakelompok,#ruk{display:none;min-height:100vh}
+#menuutama,#pendaftaran,#datadasar,#dataanggota,#datakomoditas,#hasildatakelompok{display:none;min-height:100vh}
 .topbar{background:linear-gradient(150deg,var(--blue),var(--deep));color:#fff;padding:24px 20px 54px}
 .dwrap{max-width:1220px;margin:0 auto}
 .top-flex{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
@@ -122,7 +122,6 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
 .bitem{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;background:#fafcff}
 @media print{body *{visibility:hidden}.mbg.open,.mbg.open *{visibility:visible}.mbg.open{position:static;background:#fff;padding:0}.mbar{display:none!important}}
-.seg{display:inline-flex;background:#eef4fb;padding:4px;border-radius:9px;border:1px solid var(--line)}.seg button{border:0;background:transparent;padding:6px 12px;border-radius:7px;font:600 12.5px inherit;color:var(--muted);cursor:pointer}.seg button.active{background:#fff;color:var(--deep);box-shadow:0 2px 6px rgba(7,56,130,.1)}.btn.on{background:#fff;color:var(--deep)}
 </style>
 </head>
 <body>
@@ -164,7 +163,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px
         <li><a href="tamukelompok.html"><b>Tamu Kelompok &amp; Agenda Surat</b><span>Catatan tamu dan surat</span></a></li>
         <li><a href="kaskelompok.html"><b>Kas Kelompok</b><span>Pemasukan dan pengeluaran</span></a></li>
         <li><a href="notulenrapat.html"><b>Notulen Rapat</b><span>Catatan hasil rapat</span></a></li>
-        <li><a href="#ruk" id="linkRuk"><b>RUK (Rencana Usaha Kelompok)</b><span>GForm, hasil GForm, Looker Studio, &amp; tabel sortasi</span></a></li>
+        <li><a href="ruk.html"><b>RUK</b><span>Rencana Usaha Kelompok</span></a></li>
         <li><a href="rub.html"><b>RUB</b><span>Rencana Usaha Bersama</span></a></li>
       </ul>
     </section>
@@ -175,7 +174,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px
       <ul>
         <li><a href="rencanakegiatan.html"><b>Rencana Kegiatan</b><span>Jadwal kegiatan kelompok</span></a></li>
         <li><a href="produksikelompok.html"><b>Produksi Kelompok &amp; Pola Produksi</b><span>Data produksi dan polanya</span></a></li>
-        <li><a href="#inventaris" id="linkInventaris"><b>Inventaris Barang &amp; Kepuasan</b><span>GForm, hasil GForm, Looker Studio (Inventaris &amp; Tingkat Kepuasan)</span></a></li>
+        <li><a href="dashboard.html#inventaris"><b>Inventaris Barang</b><span>Daftar barang kelompok</span></a></li>
         <li><a href="iurankelompok.html"><b>Iuran Kelompok</b><span>Iuran anggota</span></a></li>
         <li><a href="pinjamananggota.html"><b>Pinjaman Anggota</b><span>Catatan pinjaman</span></a></li>
       </ul>
@@ -868,259 +867,6 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px
   </main>
 </div>
 
-<!-- ==================== HALAMAN INVENTARIS & KEPUASAN ==================== -->
-<div id="inventaris">
-  <header class="topbar">
-    <div class="dwrap top-flex">
-      <div>
-        <h1 id="ivPageTitle">Inventaris Barang &amp; Tingkat Kepuasan (POKLAHSAR)</h1>
-        <p id="ivPageDesc">Buku Inventaris Barang/Alat &amp; Survei Tingkat Kepuasan — Perka BRSDM KP Nomor 4/PER-BRSDM/2019</p>
-      </div>
-      <div class="top-act">
-        <button class="btn btn-out" id="ivBtnBack" type="button">← Kembali ke Menu</button>
-        <button class="btn btn-light" id="ivBtnGform" type="button">+ Isi Google Form</button>
-        <button class="btn btn-out" id="ivBtnHasil" type="button">📊 Hasil GForm</button>
-        <button class="btn btn-out" id="ivBtnLooker" type="button">📈 Looker Studio</button>
-        <button class="btn btn-out" id="ivBtnReload" type="button">↻ Muat Ulang Data</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="dwrap dmain">
-    <div class="panel">
-      <div class="phead">
-        <div><h2>Pilih Bagian Tugas Individu</h2><p>Tampilan Input &amp; Output disamakan untuk Inventaris Barang dan Tingkat Kepuasan.</p></div>
-        <div class="seg" id="ivTabs">
-          <button type="button" class="active" data-tab="inventaris">📦 Inventaris Barang</button>
-          <button type="button" data-tab="kepuasan">😊 Tingkat Kepuasan</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="kpis">
-      <div class="kpi"><span id="ivKpi1Label">Total Item Inventaris</span><strong id="ivKpi1Val">0</strong><small id="ivKpi1Sub">Sesuai filter aktif saat ini</small></div>
-      <div class="kpi"><span id="ivKpi2Label">Total Unit &amp; Kondisi Baik</span><strong id="ivKpi2Val">0</strong><small id="ivKpi2Sub">-</small></div>
-      <div class="kpi"><span id="ivKpi3Label">Estimasi Nilai Inventaris</span><strong id="ivKpi3Val">Rp 0</strong><small id="ivKpi3Sub">-</small></div>
-    </div>
-
-    <div class="panel extra-panel" id="ivGformPanel" style="display:none">
-      <div class="phead">
-        <div>
-          <h2 id="ivGformTitle">Input Data (Google Form &amp; Input Cepat)</h2>
-          <p>Isi lewat Google Form atau langsung tambah data lewat form input cepat di bawah untuk menghasilkan output otomatis.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-pri btn-sm" id="ivGformTab" href="#" target="_blank" rel="noopener" style="display:none">Buka di Tab Baru ↗</a>
-          <button class="btn btn-soft btn-sm" type="button" onclick="toggleIvExtra(null)">✕ Tutup</button>
-        </div>
-      </div>
-      <div id="ivGformBody"></div>
-
-      <form id="ivQuickFormInv" class="qform">
-        <input id="ivfNama" required="" placeholder="Nama Barang / Alat *">
-        <input id="ivfKelompok" required="" placeholder="Nama Kelompok (mis: Poklahsar Kamilah) *">
-        <input id="ivfJumlah" type="number" min="1" required="" placeholder="Jumlah (Unit) *">
-        <select id="ivfKondisi"><option value="Baik">Kondisi: Baik</option><option value="Rusak Ringan">Kondisi: Rusak Ringan</option><option value="Rusak Berat">Kondisi: Rusak Berat</option></select>
-        <input id="ivfTahun" placeholder="Tahun Pengadaan (mis: 2023)">
-        <input id="ivfNilai" type="number" min="0" step="1000" required="" placeholder="Nilai Aset (Rp) *">
-        <select id="ivfSumber"><option value="Swadaya">Sumber: Swadaya</option><option value="Bantuan Pemerintah">Sumber: Bantuan Pemerintah</option><option value="Hibah">Sumber: Hibah</option></select>
-        <button class="btn btn-pri btn-sm" type="submit">+ Tambah Langsung ke Tabel</button>
-      </form>
-
-      <form id="ivQuickFormKep" class="qform" style="display:none">
-        <input id="kpfNama" required="" placeholder="Nama Responden / Anggota *">
-        <input id="kpfKelompok" required="" placeholder="Nama Kelompok (mis: Poklahsar Kamilah) *">
-        <select id="kpfJabatan"><option value="Anggota">Anggota</option><option value="Ketua">Ketua</option><option value="Sekretaris">Sekretaris</option><option value="Bendahara">Bendahara</option></select>
-        <select id="kpfAspek"><option value="Pelayanan Kelompok">Aspek: Pelayanan Kelompok</option><option value="Pengolahan &amp; Mutu">Aspek: Pengolahan &amp; Mutu</option><option value="Pemasaran">Aspek: Pemasaran</option><option value="Administrasi &amp; Keuangan">Aspek: Administrasi &amp; Keuangan</option><option value="Sarana &amp; Inventaris">Aspek: Sarana &amp; Inventaris</option></select>
-        <select id="kpfSkor"><option value="5">5 - Sangat Puas</option><option value="4">4 - Puas</option><option value="3">3 - Cukup Puas</option><option value="2">2 - Kurang Puas</option><option value="1">1 - Tidak Puas</option></select>
-        <input id="kpfSaran" placeholder="Saran / Masukan Anggota">
-        <button class="btn btn-pri btn-sm" type="submit">+ Tambah Langsung ke Tabel</button>
-      </form>
-    </div>
-
-    <div class="panel extra-panel" id="ivSheetPanel" style="display:none">
-      <div class="phead">
-        <div><h2 id="ivSheetTitle">Hasil GForm (Google Spreadsheet)</h2><p>Menampilkan rekapan spreadsheet langsung dari Google Sheets.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-pri btn-sm" id="ivSheetTab" href="#" target="_blank" rel="noopener" style="display:none">Buka Spreadsheet ↗</a>
-          <button class="btn btn-soft btn-sm" type="button" onclick="toggleIvExtra(null)">✕ Tutup</button>
-        </div>
-      </div>
-      <div id="ivSheetBody"></div>
-    </div>
-
-    <div class="panel extra-panel" id="ivLookerPanel" style="display:none">
-      <div class="phead">
-        <div><h2 id="ivLookerTitle">Dashboard Looker Studio</h2><p>Visualisasi grafik dan ringkasan otomatis dari Looker Studio.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-pri btn-sm" id="ivLookerTab" href="#" target="_blank" rel="noopener" style="display:none">Buka Looker Studio ↗</a>
-          <button class="btn btn-soft btn-sm" type="button" onclick="toggleIvExtra(null)">✕ Tutup</button>
-        </div>
-      </div>
-      <div id="ivLookerBody"></div>
-    </div>
-
-    <div class="panel">
-      <div class="phead">
-        <div>
-          <h2 id="ivTableTitle">Tabel Sortasi Inventaris Barang</h2>
-          <p id="ivTableDesc">Klik judul kolom untuk sortir (▲▼) atau gunakan filter di bawah. Output otomatis ke <b>Kartu</b> &amp; <b>Buku Inventaris (Bab II)</b>.</p>
-        </div>
-        <button class="btn btn-pri btn-sm" id="ivBtnCetakBuku" type="button">🖨 Output Buku Inventaris (Bab II)</button>
-      </div>
-
-      <div class="sbar">
-        <span id="ivSyncStatus"><span class="dot"></span>Menunggu sinkronisasi...</span>
-        <span id="ivLastUpdate">Terakhir diperbarui: -</span>
-      </div>
-
-      <div class="tbar-ag">
-        <input id="ivSearch" type="search" placeholder="Cari nama barang, kelompok, atau tahun...">
-        <select id="ivFilterKelompok"><option value="">Semua Kelompok</option></select>
-        <select id="ivFilterA"><option value="">Semua Kondisi</option></select>
-        <select id="ivFilterB"><option value="">Semua Sumber</option></select>
-        <select id="ivSortBy"></select>
-        <button class="btn btn-soft" id="ivBtnReset" type="button">Reset</button>
-      </div>
-
-      <div class="twrap">
-        <table>
-          <thead id="ivTableHead"></thead>
-          <tbody id="ivTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </main>
-</div>
-
-<!-- ==================== HALAMAN RENCANA USAHA KELOMPOK (RUK) ==================== -->
-<div id="ruk">
-  <header class="topbar">
-    <div class="dwrap top-flex">
-      <div>
-        <h1>Rencana Usaha Kelompok — RUK (POKLAHSAR)</h1>
-        <p>Buku Rencana Usaha Kelompok (RUK) — Perka BRSDM KP Nomor 4/PER-BRSDM/2019</p>
-      </div>
-      <div class="top-act">
-        <button class="btn btn-out" id="rkBtnBack" type="button">← Kembali ke Menu</button>
-        <button class="btn btn-light" id="rkBtnGform" type="button">+ Isi Google Form RUK</button>
-        <button class="btn btn-out" id="rkBtnHasil" type="button">📊 Hasil GForm</button>
-        <button class="btn btn-out" id="rkBtnLooker" type="button">📈 Looker Studio</button>
-        <button class="btn btn-out" id="rkBtnReload" type="button">↻ Muat Ulang Data</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="dwrap dmain">
-    <div class="kpis">
-      <div class="kpi"><span>Total Rencana Usaha (RUK)</span><strong id="rkKpiTotal">0 Rencana</strong><small>Otomatis tersinkron sesuai filter</small></div>
-      <div class="kpi"><span>Total Kebutuhan Anggaran</span><strong id="rkKpiAnggaran">Rp 0</strong><small>Akumulasi perkiraan biaya rencana usaha</small></div>
-      <div class="kpi"><span>Jumlah Kelompok Terdata</span><strong id="rkKpiKelompok">0 Kelompok</strong><small>Kelompok penyusun RUK</small></div>
-    </div>
-
-    <div class="panel extra-panel" id="rkGformPanel" style="display:none">
-      <div class="phead">
-        <div>
-          <h2>Input Rencana Usaha Kelompok / RUK (Google Form &amp; Input Cepat)</h2>
-          <p>Isi lewat Google Form RUK di bawah ini atau tambah langsung lewat form input cepat.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-pri btn-sm" id="rkGformTab" href="#" target="_blank" rel="noopener">Buka di Tab Baru ↗</a>
-          <button class="btn btn-soft btn-sm" type="button" onclick="toggleRkExtra(null)">✕ Tutup</button>
-        </div>
-      </div>
-      <div id="rkGformBody"></div>
-      <form id="rkQuickForm" class="qform">
-        <input id="rkfKelompok" required placeholder="Nama Kelompok (mis: Poklahsar Kamilah) *">
-        <input id="rkfUsaha" required placeholder="Nama / Jenis Rencana Usaha *">
-        <input id="rkfKebutuhan" required placeholder="Kebutuhan Alat / Bahan / Komoditas *">
-        <input id="rkfBiaya" type="number" min="0" step="1000" required placeholder="Perkiraan Biaya (Rp) *">
-        <select id="rkfSumber"><option value="Swadaya Kelompok">Modal: Swadaya Kelompok</option><option value="Bantuan Pemerintah">Modal: Bantuan Pemerintah</option><option value="Kredit / KUR">Modal: Kredit / KUR</option><option value="Kemitraan">Modal: Kemitraan</option></select>
-        <input id="rkfTahun" placeholder="Tahun / Periode (mis: 2026)" value="2026">
-        <input id="rkfPj" placeholder="Penanggung Jawab">
-        <button class="btn btn-pri btn-sm" type="submit">+ Tambah Langsung ke Tabel</button>
-      </form>
-    </div>
-
-    <div class="panel extra-panel" id="rkSheetPanel" style="display:none">
-      <div class="phead">
-        <div><h2>Hasil GForm RUK (Google Spreadsheet)</h2><p>Menampilkan rekapan spreadsheet Rencana Usaha Kelompok.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-pri btn-sm" id="rkSheetTab" href="#" target="_blank" rel="noopener" style="display:none">Buka Spreadsheet ↗</a>
-          <button class="btn btn-soft btn-sm" type="button" onclick="toggleRkExtra(null)">✕ Tutup</button>
-        </div>
-      </div>
-      <div id="rkSheetBody"></div>
-    </div>
-
-    <div class="panel extra-panel" id="rkLookerPanel" style="display:none">
-      <div class="phead">
-        <div><h2>Dashboard Looker Studio — RUK</h2><p>Visualisasi rencana usaha, anggaran modal, dan sumber pembiayaan.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-pri btn-sm" id="rkLookerTab" href="#" target="_blank" rel="noopener" style="display:none">Buka Looker Studio ↗</a>
-          <button class="btn btn-soft btn-sm" type="button" onclick="toggleRkExtra(null)">✕ Tutup</button>
-        </div>
-      </div>
-      <div id="rkLookerBody"></div>
-    </div>
-
-    <div class="panel">
-      <div class="phead">
-        <div>
-          <h2>Tabel Sortasi Rencana Usaha Kelompok (RUK)</h2>
-          <p>Klik judul kolom untuk sortir (▲▼) atau gunakan filter di bawah. Output otomatis ke <b>Kartu RUK</b> &amp; <b>Buku RUK (Bab II)</b>.</p>
-        </div>
-        <button class="btn btn-pri btn-sm" id="rkBtnCetakBuku" type="button">🖨 Output Buku RUK (Bab II)</button>
-      </div>
-
-      <div class="sbar">
-        <span id="rkSyncStatus"><span class="dot"></span>Menunggu sinkronisasi...</span>
-        <span id="rkLastUpdate">Terakhir diperbarui: -</span>
-      </div>
-
-      <div class="tbar-ag">
-        <input id="rkSearch" type="search" placeholder="Cari kelompok, rencana usaha, kebutuhan, atau PJ...">
-        <select id="rkFilterKelompok"><option value="">Semua Kelompok</option></select>
-        <select id="rkFilterSumber">
-          <option value="">Semua Sumber Modal</option>
-          <option value="Swadaya">Swadaya Kelompok</option>
-          <option value="Bantuan">Bantuan Pemerintah</option>
-          <option value="Kredit">Kredit / KUR</option>
-          <option value="Kemitraan">Kemitraan</option>
-        </select>
-        <select id="rkFilterTahun"><option value="">Semua Tahun</option></select>
-        <select id="rkSortBy">
-          <option value="no-asc">Urut: Default</option>
-          <option value="usaha-asc">Sortir: Rencana Usaha (A-Z)</option>
-          <option value="usaha-desc">Sortir: Rencana Usaha (Z-A)</option>
-          <option value="kelompok-asc">Sortir: Kelompok (A-Z)</option>
-          <option value="biaya-desc">Sortir: Biaya (Tertinggi)</option>
-          <option value="biaya-asc">Sortir: Biaya (Terendah)</option>
-          <option value="tahun-desc">Sortir: Tahun (Terbaru)</option>
-        </select>
-        <button class="btn btn-soft" id="rkBtnReset" type="button">Reset</button>
-      </div>
-
-      <div class="twrap">
-        <table>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th class="sort" data-sort="usaha">Rencana Usaha ⇅</th>
-              <th class="sort" data-sort="kelompok">Kelompok ⇅</th>
-              <th>Kebutuhan / Rincian</th>
-              <th class="sort" data-sort="biaya">Perkiraan Biaya ⇅</th>
-              <th class="sort" data-sort="tahun">Sumber Modal &amp; Tahun ⇅</th>
-              <th>Output</th>
-            </tr>
-          </thead>
-          <tbody id="rkTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </main>
-</div>
-
 <!-- Modal Output Profil / Laporan / Papan Nama / Anggota / Komoditas -->
 <div class="mbg" id="docModal" aria-hidden="true">
   <div class="mbox">
@@ -1172,28 +918,10 @@ const CONFIG = {
   HASILDATA_SHEET_PUB_URL: "",
   HASILDATA_LOOKER_URL: "https://lookerstudio.google.com/embed/reporting/a64c057c-b3fe-494a-9748-4d7ae6cacbfb",
 
-  INV_GFORM_URL: "https://forms.gle/V2zZDWm2Fkxr9ihP8",
-  INV_SHEET_PUB_URL: "",
-  INV_SHEET_ID: "1wJ4NFDCBBvDG6ENIpRJ219xOKyP7IrkvGDBVGH8SJPE",
-  INV_GID: "0",
-  INV_LOOKER_URL: "https://lookerstudio.google.com/s/ilh7T0Iddhk",
-  KEP_GFORM_URL: "https://forms.gle/kdtG48ejNkmnkWnc9",
-  KEP_SHEET_PUB_URL: "",
-  KEP_SHEET_ID: "1TylDwn-m5fvYpe42ieIJwnmrSrQ4RzkmNxNo18EFRsY",
-  KEP_GID: "0",
-  KEP_LOOKER_URL: "https://lookerstudio.google.com/embed/reporting/62003a8d-7063-4ff0-a070-3f4957dbce5c",
-  // --- Rencana Usaha Kelompok (RUK) ---
-  RUK_GFORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSffqQnqZumZGmufI-KYNb3z5BpMrz671ZpJtoRmGy2Ob6cpDA/viewform?usp=sharing&ouid=107184260231709721184",
-  RUK_SHEET_ID: "1YcBcDxVyIAa6N-4kQHxZRbAuCFJpTh9WUeq00OW_lmY",
-  RUK_GID: "0",
-  RUK_SHEET_PUB_URL: "",
-  RUK_LOOKER_URL: "https://lookerstudio.google.com/embed/reporting/53f99895-efd4-485e-8b4e-8378ebb670cd",
-
   SATMINKAL: "Balai Riset Perikanan Perairan Umum dan Penyuluhan Perikanan",
   AUTO_REFRESH_MS: 60000
 };
 document.getElementById("btnGformTab").href = CONFIG.GFORM_URL;
-if(document.getElementById("rkGformTab")&&CONFIG.RUK_GFORM_URL) document.getElementById("rkGformTab").href = CONFIG.RUK_GFORM_URL;
 if(document.getElementById("hdGformTab")&&CONFIG.HASILDATA_GFORM_URL) document.getElementById("hdGformTab").href = CONFIG.HASILDATA_GFORM_URL;
 document.getElementById("agGformTab").href = CONFIG.ANGGOTA_GFORM_URL;
 document.getElementById("ddGformTab").href = CONFIG.DATADASAR_GFORM_URL;
@@ -1233,48 +961,40 @@ document.getElementById("btnHasilGform").addEventListener("click", () => toggleE
 document.getElementById("btnLooker").addEventListener("click", () => toggleExtra("lookerPanel"));
 
 const viewIndeks    = document.getElementById("viewIndeks");
-const viewRuk       = document.getElementById("ruk");
 const viewHasilData = document.getElementById("hasildatakelompok");
 const viewUtama     = document.getElementById("menuutama");
 const viewDaftar    = document.getElementById("pendaftaran");
 const viewDataDasar = document.getElementById("datadasar");
 const viewAnggota   = document.getElementById("dataanggota");
 const viewKomoditas = document.getElementById("datakomoditas");
-const viewInventaris = document.getElementById("inventaris");
 
 function syncRoute(){
   const h = location.hash;
-  viewIndeks.style.display    = (h !== "#hasildatakelompok" && h !== "#ruk" && h !== "#pendaftaran" && h !== "#menuutama" && h !== "#datadasar" && h !== "#dataanggota" && h !== "#datakomoditas" && h !== "#inventaris") ? "block" : "none";
+  viewIndeks.style.display    = (h !== "#hasildatakelompok" && h !== "#pendaftaran" && h !== "#menuutama" && h !== "#datadasar" && h !== "#dataanggota" && h !== "#datakomoditas") ? "block" : "none";
   viewUtama.style.display     = (h === "#menuutama") ? "block" : "none";
-  viewRuk.style.display       = (h === "#ruk") ? "block" : "none";
   viewHasilData.style.display = (h === "#hasildatakelompok") ? "block" : "none";
   viewDaftar.style.display    = (h === "#pendaftaran") ? "block" : "none";
   viewDataDasar.style.display = (h === "#datadasar") ? "block" : "none";
   viewAnggota.style.display   = (h === "#dataanggota") ? "block" : "none";
   viewKomoditas.style.display = (h === "#datakomoditas") ? "block" : "none";
-  if (viewInventaris) viewInventaris.style.display = (h === "#inventaris") ? "block" : "none";
-  if (h === "#ruk" || h === "#hasildatakelompok" || h === "#menuutama" || h === "#pendaftaran" || h === "#datadasar" || h === "#dataanggota" || h === "#datakomoditas" || h === "#inventaris") window.scrollTo(0, 0);
+  if (h === "#hasildatakelompok" || h === "#menuutama" || h === "#pendaftaran" || h === "#datadasar" || h === "#dataanggota" || h === "#datakomoditas") window.scrollTo(0, 0);
   if (h === "#pendaftaran") { toggleExtra(null); loadData(); }
-  if (h === "#ruk") { toggleRkExtra(null); loadRuk(); }
   if (h === "#hasildatakelompok") { toggleHdExtra(null); loadHasilData(); }
   if (h === "#datadasar") { toggleDdExtra(null); loadDataDasar(); }
   if (h === "#dataanggota") { toggleAgExtra(null); loadAnggota(); }
   if (h === "#datakomoditas") { toggleKmExtra(null); loadKomoditas(); }
-  if (h === "#inventaris") { toggleIvExtra(null); loadIvData(); }
 }
 function backToMenu(){
   history.pushState("", document.title, location.pathname + location.search);
   syncRoute();
 }
 document.getElementById("linkMenuUtama").addEventListener("click", e => { e.preventDefault(); location.hash = "#menuutama"; });
-document.getElementById("linkRuk").addEventListener("click", e => { e.preventDefault(); location.hash = "#ruk"; });
 document.getElementById("linkHasilDataKelompok").addEventListener("click", e => { e.preventDefault(); location.hash = "#hasildatakelompok"; });
 document.getElementById("linkPendaftaran").addEventListener("click", e => { e.preventDefault(); location.hash = "#pendaftaran"; });
 document.getElementById("linkDataDasar").addEventListener("click", e => { e.preventDefault(); location.hash = "#datadasar"; });
 document.getElementById("linkDataAnggota").addEventListener("click", e => { e.preventDefault(); location.hash = "#dataanggota"; });
 document.getElementById("linkDataKomoditas").addEventListener("click", e => { e.preventDefault(); location.hash = "#datakomoditas"; });
 document.getElementById("btnBackUtama").addEventListener("click", backToMenu);
-document.getElementById("rkBtnBack").addEventListener("click", backToMenu);
 document.getElementById("hdBtnBack").addEventListener("click", backToMenu);
 document.getElementById("btnBackMenu").addEventListener("click", backToMenu);
 document.getElementById("ddBtnBack").addEventListener("click", backToMenu);
@@ -1561,39 +1281,130 @@ function renderAll(){
     </div></article>`).join("");
 }
 
+/* ===== PROFIL GABUNGAN (Pendaftaran+Data Dasar+Anggota+Komoditas+Hasil Data+RUK) ===== */
+let _profilCache=null;
+function _normNama(x){return String(x||"").toLowerCase().replace(/poklahsar|poklashar|poklasar/g,"").replace(/[^a-z0-9]+/g," ").trim()}
+function _normToken(x){return String(x||"").trim().toLowerCase()}
+function _rowToken(r){const ks=Object.keys(r);const k=ks.find(k=>/token\s*kelompok/i.test(k)&&String(r[k]).trim())||ks.find(k=>k.trim().toLowerCase()==="token");return k?String(r[k]).trim():""}
+function _rowNama(r){const ks=Object.keys(r);const k=ks.find(k=>/nama poklahsar|nama kelompok/i.test(k)&&String(r[k]).trim());return k?String(r[k]).trim():""}
+function _matchRows(rows,token,nama){
+  if(!rows||!rows.length)return[];
+  let out=token?rows.filter(r=>_normToken(_rowToken(r))===_normToken(token)):[];
+  if(!out.length&&nama){const n=_normNama(nama);out=rows.filter(r=>_normNama(_rowNama(r))===n)}
+  return out;
+}
+async function _profilSources(){
+  if(_profilCache)return _profilCache;
+  const defs=[
+    ["pendaftaran",CONFIG.SHEET_ID,CONFIG.GID,CONFIG.SHEET_PUB_URL],
+    ["datadasar",CONFIG.DATADASAR_SHEET_ID,CONFIG.DATADASAR_GID,CONFIG.DATADASAR_SHEET_PUB_URL],
+    ["anggota",CONFIG.ANGGOTA_SHEET_ID,CONFIG.ANGGOTA_GID,CONFIG.ANGGOTA_SHEET_PUB_URL],
+    ["komoditas",CONFIG.KOMODITAS_SHEET_ID,CONFIG.KOMODITAS_GID,CONFIG.KOMODITAS_SHEET_PUB_URL],
+    ["hasildata",CONFIG.HASILDATA_SHEET_ID,CONFIG.HASILDATA_GID,CONFIG.HASILDATA_SHEET_PUB_URL],
+    ["ruk",CONFIG.RUK_SHEET_ID||null,CONFIG.RUK_GID||"0",CONFIG.RUK_SHEET_PUB_URL||""]
+  ];
+  const out={};
+  await Promise.all(defs.map(async([k,sid,gid,pub])=>{
+    try{out[k]=await fetchSheetRows(sid,gid,pub)||[]}catch(_){out[k]=[]}
+  }));
+  _profilCache=out;return out;
+}
+function _cell(v){
+  const t=String(v??"").trim();if(!t||t.toLowerCase()==="null")return"-";
+  if(/^https?:\/\//i.test(t))return `<a href="${esc(t)}" target="_blank" rel="noopener">Lihat dokumen ↗</a>`;
+  return esc(t);
+}
+function _pickCol(r,kws){const ks=Object.keys(r);for(const kw of kws){const k=ks.find(k=>k.toLowerCase().includes(kw)&&String(r[k]).trim());if(k)return String(r[k]).trim()}return""}
+function _tableRows(rows,cols,emptyMsg){
+  if(!rows.length)return `<p style="font-size:13px;color:var(--muted)">${esc(emptyMsg)}</p>`;
+  const head=cols.map(c=>`<th>${esc(c[0])}</th>`).join("");
+  const body=rows.map((r,i)=>`<tr><td>${i+1}</td>${cols.map(c=>`<td>${_cell(_pickCol(r,c[1]))}</td>`).join("")}</tr>`).join("");
+  return `<div style="overflow-x:auto"><table class="doct"><thead><tr><th>No</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+async function renderProfilGabungan(g,b){
+  b.innerHTML=`<p style="font-size:13px;color:var(--muted)">Memuat data gabungan kelompok (pendaftaran, data dasar, anggota, komoditas, hasil data, RUK)…</p>`;
+  const src=await _profilSources();
+  let token=g.token||"";
+  let pend=_matchRows(src.pendaftaran,token,g.nama);
+  if(!token&&pend.length)token=_rowToken(pend[0]);
+  if(token&&!pend.length)pend=_matchRows(src.pendaftaran,token,g.nama);
+  const dd=_matchRows(src.datadasar,token,g.nama);
+  const ag=_matchRows(src.anggota,token,g.nama);
+  const km=_matchRows(src.komoditas,token,g.nama);
+  const hd=_matchRows(src.hasildata,token,g.nama);
+  const rk=_matchRows(src.ruk,token,g.nama);
+  const p0=pend[0]||{},d0=dd[0]||{},h0=hd[0]||{};
+  const sejarah=_pickCol(p0,["sejarah"])||g.latarBelakang;
+  const tujuan=_pickCol(p0,["tujuan"])||g.tujuan;
+  const visi=_pickCol(p0,["visi"])||g.visi, misi=_pickCol(p0,["misi"])||g.misi;
+  const alamat=_pickCol(d0,["alamat"])||_pickCol(p0,["alamat"])||g.alamat;
+  const desaKec=_pickCol(d0,["desa/kecamatan","desa"])||`Desa ${g.desa}, Kec. ${g.kecamatan}`;
+  const kab=_pickCol(d0,["kabupaten"])||_pickCol(h0,["kabupaten"])||g.kabKota;
+  const badanHukum=_pickCol(d0,["badan hukum"])||g.noSertifikat;
+  const hp=_pickCol(d0,["hp ketua","no. hp"])||_pickCol(h0,["hp ketua"])||g.hpKetua;
+  const koordinat=_pickCol(d0,["koordinat"])||_pickCol(h0,["koordinat"])||g.koordinat;
+  const berdiri=_pickCol(h0,["tanggal pendirian"])||_pickCol(p0,["tahun berdiri"])||g.tanggalBerdiri||g.tahunBerdiri;
+  const kelas=_pickCol(h0,["kelas kelompok"])||g.kelas;
+  const omzet=_pickCol(p0,["omzet","pnerimaan","penerimaan"]);
+  const ketuaRow=ag.find(r=>/ketua/i.test(_pickCol(r,["jabatan"])))||hd.find(r=>/ketua/i.test(_pickCol(r,["jabatan"])));
+  const ketua=(ketuaRow?_pickCol(ketuaRow,["nama"]):"")||_pickCol(p0,["nama ketua"])||g.ketua;
+  const sekRow=ag.find(r=>/sekretaris|sekertaris/i.test(_pickCol(r,["jabatan"])));
+  const benRow=ag.find(r=>/bendahara/i.test(_pickCol(r,["jabatan"])));
+  const sekretaris=(sekRow?_pickCol(sekRow,["nama"]):"")||g.sekretaris;
+  const bendahara=(benRow?_pickCol(benRow,["nama"]):"")||g.bendahara;
+  const jmlAnggota=ag.length||g.jumlahAnggota;
+  // pinjaman: cari field pinjaman di semua sumber gabungan kelompok ini
+  const semua=[...pend,...dd,...ag,...km,...hd,...rk];
+  const pinjamRows=semua.filter(r=>Object.keys(r).some(k=>/pinjam|kredit|utang|hutang/i.test(k)&&String(r[k]).trim()));
+  const anggotaHtml=ag.length?_tableRows(ag,[["Nama",["nama"]],["Jabatan",["jabatan"]],["No. Anggota",["no anggota"]],["Pendidikan",["pendidikan"]],["Alamat",["alamat"]]],"")
+    :`<table class="doct"><thead><tr><th>No</th><th>Nama</th><th>Jabatan</th><th>Alamat</th></tr></thead><tbody>
+      <tr><td>1</td><td>${esc(ketua)}</td><td>Ketua</td><td>Desa ${esc(g.desa)}</td></tr>
+      <tr><td>2</td><td>${esc(sekretaris)}</td><td>Sekretaris</td><td>Desa ${esc(g.desa)}</td></tr>
+      <tr><td>3</td><td>${esc(bendahara)}</td><td>Bendahara</td><td>Desa ${esc(g.desa)}</td></tr></tbody></table>
+      <p style="font-size:12.5px;color:var(--muted)">Data anggota lengkap untuk kelompok ini belum ditemukan di sumber Data Anggota.</p>`;
+  b.innerHTML=`
+    <div class="bab">I. SEJARAH PENDIRIAN KELOMPOK</div>
+    <p style="font-size:13px;margin-bottom:6px"><b>A. Latar Belakang:</b> ${esc(sejarah||"-")}</p>
+    <p style="font-size:13px;margin-bottom:8px"><b>B. Tujuan:</b> ${esc(tujuan||"-")}</p>
+    ${(visi||misi)?`<p style="font-size:13.5px;font-weight:700;color:var(--deep);margin:8px 0 4px">C. Visi dan Misi Kelompok</p>
+      ${visi?`<p style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:2px">Visi</p><p style="font-size:13px;margin-bottom:6px">${esc(visi)}</p>`:""}
+      ${misi?`<p style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:2px">Misi</p><p style="font-size:13px;margin-bottom:10px">${esc(misi)}</p>`:""}`:""}
+    <div class="bab">II. DATA DASAR KELOMPOK</div>
+    <table class="kvt">
+      <tr><td>Nama / No. Badan Hukum</td><td>${esc(g.nama)} (${esc(badanHukum||"-")})</td></tr>
+      <tr><td>Token Kelompok</td><td>${esc(token||"-")}</td></tr>
+      <tr><td>Alamat Sekretariat</td><td>${esc(alamat||"-")}, ${esc(desaKec)}, ${esc(kab)}</td></tr>
+      <tr><td>No. HP Ketua / Koordinat</td><td>${esc(hp||"-")} / ${esc(koordinat||"-")}</td></tr>
+      <tr><td>Pendirian / Pengukuhan</td><td>${esc(berdiri||"-")} / ${esc(g.tanggalKukuh||"-")} (Kelas ${esc(kelas)}, Skor ${esc(g.skor)})</td></tr>
+      ${omzet?`<tr><td>Penerimaan / Omzet</td><td>${esc(omzet)}</td></tr>`:""}
+    </table>
+    <div class="sub">Pengurus &amp; Anggota (${jmlAnggota} Orang)</div>
+    ${anggotaHtml}
+    <div class="bab">III. STRUKTUR ORGANISASI</div>
+    <div class="org"><div class="orow"><div class="onode"><b>Pembina</b>${esc(g.pembina)}</div><div class="onode"><b>Penyuluh</b>${esc(g.penyuluh)}</div></div>
+    <div class="orow"><div class="onode"><b>Ketua</b>${esc(ketua)}</div></div>
+    <div class="orow"><div class="onode"><b>Sekretaris</b>${esc(sekretaris)}</div><div class="onode"><b>Bendahara</b>${esc(bendahara)}</div><div class="onode"><b>Anggota</b>${jmlAnggota} Orang</div></div></div>
+    <div class="bab">IV. PERKEMBANGAN USAHA</div>
+    <div class="sub">Komoditas Kelompok</div>
+    ${_tableRows(km,[["Nama Anggota",["nama anggota"]],["Jenis Komoditas",["jenis komoditas","komoditas"]],["Bahan Baku",["bahan baku"]],["Dokumentasi",["dokumentasi","foto"]]],"Data komoditas untuk kelompok ini belum ditemukan di sumber Data Komoditas.")}
+    <div class="sub">Hasil Data Kelompok</div>
+    ${_tableRows(hd,[["Nama",["nama"]],["Jabatan",["jabatan"]],["Jenis Komoditas",["jenis komoditas"]],["Bahan Baku Utama",["bahan baku utama","bahan baku"]],["Kelas Kelompok",["kelas kelompok"]],["Tanggal Pendirian",["tanggal pendirian"]]],"Hasil data untuk kelompok ini belum ditemukan di sumber Hasil Data.")}
+    <div class="sub">Rencana Usaha Kelompok (RUK)</div>
+    ${_tableRows(rk,[["Bidang Usaha",["bidang usaha"]],["Jenis Produk Olahan",["jenis produk","produk olahan"]],["Bahan Baku Utama",["bahan baku utama","bahan baku"]],["Anggota Kelompok",["anggota kelompok"]],["Jabatan",["jabatan"]]],"Data RUK untuk kelompok ini belum ditemukan — sumber RUK belum terhubung di CONFIG index ini (halaman RUK terpisah).")}
+    <div class="bab">V. DOKUMENTASI</div>
+    ${_tableRows([...km,...hd],[["Jenis Komoditas",["jenis komoditas","komoditas"]],["Dokumentasi Komoditas",["dokumentasi komoditas","dokumentasi jenis","foto komoditas"]],["Dokumentasi Bahan Baku",["dokumentasi bahan baku"]]],"Dokumentasi untuk kelompok ini belum tersedia.")}
+    <div class="bab">VI. PINJAMAN ANGGOTA &amp; PENUTUP</div>
+    ${pinjamRows.length?_tableRows(pinjamRows,[["Nama",["nama"]],["Pinjaman",["pinjam","kredit","utang","hutang"]]],"")
+      :`<p style="font-size:13px;color:var(--muted)">Data pinjaman anggota belum tersedia — belum ada kolom/sumber pinjaman pada data pendaftaran, data dasar, anggota, komoditas, hasil data, maupun RUK kelompok ini.</p>`}
+    <p style="font-size:13px;margin-top:10px">Profil ini disusun dari data gabungan pendaftaran kelompok, data dasar, data anggota, komoditas, hasil data, dan RUK${token?` dengan Token <b>${esc(token)}</b>`:""}.</p>`;
+}
+
 function openDoc(id,type){
   const g=allGroups.find(x=>x.id===id);if(!g)return;
   const kode=kodeReg(g),m=document.getElementById("docModal"),t=document.getElementById("modalTitle"),b=document.getElementById("modalContent");
   if(type==="profil"){
     t.textContent=`Profil Kelompok — ${g.nama}`;
-    const vmHtml=(g.visi||g.misi)?`
-      <p style="font-size:13.5px;font-weight:700;color:var(--deep);margin:8px 0 4px">C. Visi dan Misi Kelompok</p>
-      ${g.visi?`${g.visiLabel?`<p style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:2px">Visi</p>`:``}<p style="font-size:13px;margin-bottom:6px">${esc(g.visi)}</p>`:``}
-      ${g.misi?`${g.visiLabel?`<p style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:2px">Misi</p>`:``}<p style="font-size:13px;margin-bottom:10px">${esc(g.misi)}</p>`:``}`:"";
-    b.innerHTML=`<div class="bab">I. SEJARAH PENDIRIAN KELOMPOK</div>
-      <p style="font-size:13px;margin-bottom:6px"><b>A. Latar Belakang:</b> ${esc(g.latarBelakang)}</p>
-      <p style="font-size:13px;margin-bottom:8px"><b>B. Tujuan:</b> ${esc(g.tujuan)}</p>
-      ${vmHtml}
-      <div class="bab">II. DATA DASAR KELOMPOK</div>
-      <table class="kvt">
-        <tr><td>Nama / No. Badan Hukum</td><td>${esc(g.nama)} (${esc(g.noSertifikat)})</td></tr>
-        <tr><td>Alamat Sekretariat</td><td>${esc(g.alamat)}, Desa ${esc(g.desa)}, Kec. ${esc(g.kecamatan)}, ${esc(g.kabKota)}</td></tr>
-        <tr><td>No. HP Ketua / Koordinat</td><td>${esc(g.hpKetua)} / ${esc(g.koordinat)}</td></tr>
-        <tr><td>Pendirian / Pengukuhan</td><td>${esc(g.tanggalBerdiri||g.tahunBerdiri)} / ${esc(g.tanggalKukuh||"-")} (Kelas ${esc(g.kelas)}, Skor ${esc(g.skor)})</td></tr>
-      </table>
-      <div class="sub">Pengurus &amp; Anggota (${g.jumlahAnggota} Orang)</div>
-      <table class="doct"><thead><tr><th>No</th><th>Nama</th><th>Jabatan</th><th>Alamat</th></tr></thead><tbody>
-        <tr><td>1</td><td>${esc(g.ketua)}</td><td>Ketua</td><td>Desa ${esc(g.desa)}</td></tr>
-        <tr><td>2</td><td>${esc(g.sekretaris)}</td><td>Sekretaris</td><td>Desa ${esc(g.desa)}</td></tr>
-        <tr><td>3</td><td>${esc(g.bendahara)}</td><td>Bendahara</td><td>Desa ${esc(g.desa)}</td></tr>
-      </tbody></table>
-      <div class="bab">III. STRUKTUR ORGANISASI</div>
-      <div class="org"><div class="orow"><div class="onode"><b>Pembina</b>${esc(g.pembina)}</div><div class="onode"><b>Penyuluh</b>${esc(g.penyuluh)}</div></div>
-      <div class="orow"><div class="onode"><b>Ketua</b>${esc(g.ketua)}</div></div>
-      <div class="orow"><div class="onode"><b>Sekretaris</b>${esc(g.sekretaris)}</div><div class="onode"><b>Bendahara</b>${esc(g.bendahara)}</div><div class="onode"><b>Anggota</b>${g.jumlahAnggota} Orang</div></div></div>
-      <div class="bab">IV. PERKEMBANGAN USAHA, V. DOKUMENTASI &amp; VI. PENUTUP</div>
-      <table class="doct"><thead><tr><th>Jenis Usaha</th><th>Komoditas</th><th>Produksi</th><th>Produktivitas</th><th>Aset (Rp)</th></tr></thead>
-      <tbody><tr><td>${esc(g.jenis)}</td><td>${esc(g.komoditas)}</td><td>${esc(g.produksiTon)} ton</td><td>${esc(g.produktivitas)}</td><td>${rupiah(g.asetNominal)}</td></tr></tbody></table>`;
+    renderProfilGabungan(g,b);
   }else if(type==="laporan"){
     t.textContent=`Laporan Administrasi (Bab II & III) — ${g.nama}`;
     b.innerHTML=`<div class="bab">KODIFIKASI KELOMPOK (BAB III PERKA BRSDM 4/2019)</div>
@@ -2084,277 +1895,6 @@ document.getElementById("hdBtnReset").addEventListener("click", () => {
   renderHasilData();
 });
 
-/* ==================== LOGIKA HALAMAN RENCANA USAHA KELOMPOK (RUK) ==================== */
-const FALLBACK_RUK = [
-  {kelompok:"Poklahsar Windy Sekumpul",usaha:"Pengadaan Mesin Vacuum Sealer & Kemasan",kebutuhan:"2 Unit Vacuum Sealer + Kemasan Standing Pouch Abon",biaya:12500000,sumber:"Swadaya Kelompok",tahun:"2026",pj:"Wiwik Kusumawati"},
-  {kelompok:"Poklahsar Berkat Sejahtera",usaha:"Perbaikan Ruang Pengolahan & Legalitas PIRT",kebutuhan:"Renovasi Lantai Keramik + Meja Stainless + Izin Edar",biaya:18000000,sumber:"Bantuan Pemerintah",tahun:"2026",pj:"Sugianoor"},
-  {kelompok:"Poklahsar Maju Bersama",usaha:"Peningkatan Kapasitas Produksi Nugget Ikan",kebutuhan:"1 Unit Food Processor + Freezer 300L",biaya:14500000,sumber:"Kredit / KUR",tahun:"2026",pj:"Marlina"},
-  {kelompok:"POKLASAR AL KHALIFI",usaha:"Pengadaan Mesin Penggoreng Vakum & Spinner",kebutuhan:"1 Paket Alat Peniris Minyak Keripik Kulit Patin",biaya:16000000,sumber:"Bantuan Pemerintah",tahun:"2026",pj:"Siti Rahmah"},
-  {kelompok:"POKLAHSAR KAMILAH",usaha:"Ekspansi Pemasaran Retail & Oven Pengering",kebutuhan:"1 Unit Oven Pengering Amplang + Desain Kemasan Modern",biaya:21000000,sumber:"Kemitraan",tahun:"2026",pj:"Nurhayani"}
-];
-let allRuk = [];
-let localAddedRuk = [];
-try {
-  const savedRk = localStorage.getItem("poklahsar_ruk_local");
-  if (savedRk) localAddedRuk = JSON.parse(savedRk) || [];
-} catch (_) {}
-
-function cleanRkSheetId(val){
-  const s = String(val || "").trim();
-  if (!s || s.includes("/d/e/")) return "";
-  const m = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-  return m ? m[1] : s;
-}
-function toRkLookerEmbed(url){
-  const s = String(url || "").trim();
-  if (!s) return "";
-  const u = s.replace("https://datastudio.google.com/", "https://lookerstudio.google.com/");
-  return u.includes("/embed/") ? u : u.replace("/reporting/", "/embed/reporting/");
-}
-function parseRkNum(v){
-  if (typeof v === "number") return isNaN(v) ? 0 : v;
-  const m = String(v || "").match(/[\d.,]+/);
-  if (!m) return 0;
-  let s = m[0];
-  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
-  else s = s.replace(/,/g, ".");
-  return Number(s) || 0;
-}
-
-function toggleRkExtra(panelId){
-  const panels = ["rkGformPanel", "rkSheetPanel", "rkLookerPanel"];
-  const target = panelId ? document.getElementById(panelId) : null;
-  const open = target && target.style.display === "none";
-  panels.forEach(id => { document.getElementById(id).style.display = "none"; });
-  if (!open) return;
-  if (panelId === "rkGformPanel") {
-    const b = document.getElementById("rkGformBody"), t = document.getElementById("rkGformTab");
-    const gurl = String(CONFIG.RUK_GFORM_URL || "").trim();
-    if (gurl) {
-      t.href = gurl; t.style.display = "inline-flex";
-      if (/^https?:\/\/forms\.gle\//i.test(gurl)) {
-        b.innerHTML = `<div class="empty-box" style="padding:18px"><p style="margin-bottom:10px">Link pendek <code>forms.gle</code> tidak bisa dimuat di dalam kotak iframe. Klik tombol di bawah untuk mengisi formulir:</p><a class="btn btn-pri" href="${esc(gurl)}" target="_blank" rel="noopener">Buka Google Form RUK ↗</a></div>`;
-      } else {
-        const emb = gurl.split("?")[0].replace(/\/edit$/, "/viewform") + "?embedded=true";
-        b.innerHTML = `<iframe class="embed-frame" src="${esc(emb)}" title="Google Form RUK"></iframe>`;
-      }
-    } else {
-      t.style.display = "none";
-      b.innerHTML = `<div class="empty-box" style="padding:14px">Link Google Form RUK belum diisi. Anda tetap bisa input langsung lewat <b>Form Input Cepat</b> di bawah.</div>`;
-    }
-  } else if (panelId === "rkSheetPanel") {
-    const b = document.getElementById("rkSheetBody"), t = document.getElementById("rkSheetTab");
-    const pubUrl = CONFIG.RUK_SHEET_PUB_URL || (String(CONFIG.RUK_SHEET_ID || "").includes("/d/e/") ? String(CONFIG.RUK_SHEET_ID).trim() : "");
-    const sid = cleanRkSheetId(CONFIG.RUK_SHEET_ID);
-    if (pubUrl) {
-      t.href = pubUrl.split("?")[0]; t.style.display = "inline-flex";
-      b.innerHTML = `<iframe class="embed-frame" src="${esc(pubUrl)}" title="Spreadsheet RUK"></iframe>`;
-    } else if (sid) {
-      t.href = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sid)}/edit?usp=sharing#gid=${encodeURIComponent(CONFIG.RUK_GID || "0")}`;
-      t.style.display = "inline-flex";
-      b.innerHTML = `<iframe class="embed-frame" src="https://docs.google.com/spreadsheets/d/${encodeURIComponent(sid)}/preview#gid=${encodeURIComponent(CONFIG.RUK_GID || "0")}" title="Spreadsheet RUK"></iframe>`;
-    } else {
-      t.style.display = "none";
-      b.innerHTML = `<div class="empty-box">Link Google Spreadsheet RUK belum diisi.</div>`;
-    }
-  } else if (panelId === "rkLookerPanel") {
-    const b = document.getElementById("rkLookerBody"), t = document.getElementById("rkLookerTab");
-    const lookerEmb = toRkLookerEmbed(CONFIG.RUK_LOOKER_URL);
-    if (lookerEmb) {
-      t.href = lookerEmb.replace("/embed/", "/"); t.style.display = "inline-flex";
-      b.innerHTML = `<iframe class="embed-frame" src="${esc(lookerEmb)}" title="Dashboard Looker Studio RUK" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>`;
-    } else {
-      t.style.display = "none";
-      b.innerHTML = `<div class="empty-box">Link Looker Studio RUK belum diisi.</div>`;
-    }
-  }
-  target.style.display = "block";
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-document.getElementById("rkBtnGform").addEventListener("click", () => toggleRkExtra("rkGformPanel"));
-document.getElementById("rkBtnHasil").addEventListener("click", () => toggleRkExtra("rkSheetPanel"));
-document.getElementById("rkBtnLooker").addEventListener("click", () => toggleRkExtra("rkLookerPanel"));
-document.getElementById("rkBtnReload").addEventListener("click", loadRuk);
-
-function normRuk(raw, idx, localIdx){
-  const fb = !raw._fromSheet;
-  const usaha = fb ? raw.usaha : (pick(raw, ["rencana usaha", "nama usaha", "jenis usaha", "kegiatan usaha", "judul"]) || `Rencana Usaha #${idx + 1}`);
-  const kelompok = fb ? raw.kelompok : (pick(raw, ["nama poklahsar", "nama kelompok", "kelompok", "asal"]) || "-");
-  const kebutuhan = fb ? raw.kebutuhan : (pick(raw, ["kebutuhan", "rincian", "komoditas", "alat", "uraian", "barang"]) || "-");
-  const biayaRaw = fb ? raw.biaya : pick(raw, ["biaya", "anggaran", "modal", "dana", "nilai", "harga"]);
-  const biaya = parseRkNum(biayaRaw);
-  const sumber = fb ? (raw.sumber || "Swadaya Kelompok") : (pick(raw, ["sumber modal", "sumber dana", "pembiayaan", "sumber"]) || "Swadaya Kelompok");
-  const tahun = fb ? (raw.tahun || "2026") : (pick(raw, ["tahun", "periode", "jadwal", "waktu"]) || "-");
-  const pj = fb ? (raw.pj || "-") : (pick(raw, ["penanggung jawab", "ketua", "pj", "pelaksana"]) || "-");
-  const rawFields = fb ? null : Object.keys(raw).filter(k => k !== "_fromSheet" && String(raw[k]).trim() !== "").map(k => [k, raw[k]]);
-  return {
-    id: idx + 1,
-    localIdx: typeof localIdx === "number" ? localIdx : -1,
-    usaha,
-    kelompok,
-    kebutuhan,
-    biaya,
-    sumber,
-    tahun,
-    pj,
-    rawFields
-  };
-}
-
-async function loadRuk(){
-  const st = document.getElementById("rkSyncStatus"), lu = document.getElementById("rkLastUpdate");
-  let baseRows = FALLBACK_RUK;
-  const sid = cleanRkSheetId(CONFIG.RUK_SHEET_ID);
-  const purl = CONFIG.RUK_SHEET_PUB_URL || (String(CONFIG.RUK_SHEET_ID || "").includes("/d/e/") ? String(CONFIG.RUK_SHEET_ID).trim() : "");
-  try {
-    if (sid || purl) {
-      st.innerHTML = `<span class="dot" style="background:#0b5ed7"></span>Mengambil data terbaru dari Google Sheets...`;
-      const rows = await fetchSheetRows(sid, CONFIG.RUK_GID || "0", purl);
-      if (rows && rows.length) {
-        baseRows = rows;
-        st.innerHTML = `<span class="dot"></span>Terhubung Live Google Sheets (${rows.length + localAddedRuk.length} rencana usaha)`;
-      } else {
-        st.innerHTML = `<span class="dot" style="background:#f59e0b"></span>Sheet RUK masih kosong · Menampilkan data contoh + Input Cepat`;
-      }
-    } else {
-      st.innerHTML = `<span class="dot" style="background:#f59e0b"></span>Mode Siap Input/Output · Isi <code>CONFIG.RUK_SHEET_ID</code> untuk sinkron Google Sheets`;
-    }
-  } catch (_) {
-    st.innerHTML = `<span class="dot" style="background:#dc2626"></span>Gagal baca Sheets RUK (pastikan Share = Siapa saja yang memiliki link → Pengelihat).`;
-  }
-  const mappedBase = baseRows.map((r, i) => normRuk(r, i, -1));
-  const mappedLocal = localAddedRuk.map((r, i) => normRuk(r, mappedBase.length + i, i));
-  allRuk = [...mappedBase, ...mappedLocal];
-
-  const selK = document.getElementById("rkFilterKelompok"), prevK = selK.value;
-  const uniqK = [...new Set(allRuk.map(r => r.kelompok).filter(x => x && x !== "-"))].sort();
-  selK.innerHTML = `<option value="">Semua Kelompok</option>` + uniqK.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
-  if (uniqK.includes(prevK)) selK.value = prevK;
-
-  const selT = document.getElementById("rkFilterTahun"), prevT = selT.value;
-  const uniqT = [...new Set(allRuk.map(r => r.tahun).filter(x => x && x !== "-"))].sort();
-  selT.innerHTML = `<option value="">Semua Tahun</option>` + uniqT.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
-  if (uniqT.includes(prevT)) selT.value = prevT;
-
-  lu.textContent = "Diperbarui: " + new Date().toLocaleTimeString("id-ID");
-  renderRuk();
-}
-
-function getFilteredRuk(){
-  const qv = document.getElementById("rkSearch").value.trim().toLowerCase();
-  const fk = document.getElementById("rkFilterKelompok").value;
-  const fs = document.getElementById("rkFilterSumber").value.toLowerCase();
-  const ft = document.getElementById("rkFilterTahun").value;
-  const [field, dir] = document.getElementById("rkSortBy").value.split("-");
-  const list = allRuk.filter(r => {
-    const hay = `${r.usaha} ${r.kelompok} ${r.kebutuhan} ${r.sumber} ${r.tahun} ${r.pj}`.toLowerCase();
-    return (!qv || hay.includes(qv)) && (!fk || r.kelompok === fk) && (!fs || r.sumber.toLowerCase().includes(fs)) && (!ft || r.tahun === ft);
-  });
-  if (field !== "no") {
-    list.sort((a, b) => {
-      const cmp = (field === "biaya") ? (a.biaya - b.biaya) : String(a[field] || "").localeCompare(String(b[field] || ""), "id");
-      return dir === "desc" ? -cmp : cmp;
-    });
-  }
-  return list;
-}
-
-function renderRuk(){
-  const list = getFilteredRuk();
-  const totBiaya = list.reduce((s, x) => s + (x.biaya || 0), 0);
-  const uniqKel = new Set(list.map(x => x.kelompok).filter(x => x && x !== "-")).size;
-  document.getElementById("rkKpiTotal").textContent = `${list.length} Rencana`;
-  document.getElementById("rkKpiAnggaran").textContent = rupiah(totBiaya);
-  document.getElementById("rkKpiKelompok").textContent = `${uniqKel} Kelompok`;
-
-  document.getElementById("rkTableBody").innerHTML = list.length ? list.map((r, i) => `<tr>
-    <td>${i + 1}</td>
-    <td><strong>${esc(r.usaha)}</strong><br><small style="color:#5b6b82">PJ: ${esc(r.pj)}</small></td>
-    <td>${esc(r.kelompok)}</td>
-    <td>${esc(r.kebutuhan)}</td>
-    <td><b>${rupiah(r.biaya)}</b></td>
-    <td><span class="bdg ${/swadaya/i.test(r.sumber) ? "b3" : /bantuan/i.test(r.sumber) ? "b2" : "b1"}">${esc(r.sumber)}</span><br><small style="color:#5b6b82">Tahun: ${esc(r.tahun)}</small></td>
-    <td><div class="dbtns"><button class="btn btn-pri btn-sm" type="button" onclick="openRukCard(${r.id})">Kartu</button>${r.localIdx >= 0 ? `<button class="btn btn-soft btn-sm" type="button" title="Hapus input lokal" onclick="deleteLocalRuk(${r.localIdx})">✕</button>` : ""}</div></td>
-  </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:24px;color:#5b6b82">Tidak ada data RUK sesuai filter.</td></tr>`;
-}
-
-function deleteLocalRuk(localIdx){
-  localAddedRuk.splice(localIdx, 1);
-  try { localStorage.setItem("poklahsar_ruk_local", JSON.stringify(localAddedRuk)); } catch (_) {}
-  loadRuk();
-}
-
-document.getElementById("rkQuickForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  localAddedRuk.push({
-    kelompok: document.getElementById("rkfKelompok").value.trim(),
-    usaha: document.getElementById("rkfUsaha").value.trim(),
-    kebutuhan: document.getElementById("rkfKebutuhan").value.trim(),
-    biaya: Number(document.getElementById("rkfBiaya").value) || 0,
-    sumber: document.getElementById("rkfSumber").value,
-    tahun: document.getElementById("rkfTahun").value.trim() || "2026",
-    pj: document.getElementById("rkfPj").value.trim() || "-"
-  });
-  try { localStorage.setItem("poklahsar_ruk_local", JSON.stringify(localAddedRuk)); } catch (_) {}
-  this.reset();
-  loadRuk();
-});
-
-function openRukCard(id){
-  const r = allRuk.find(x => x.id === id); if (!r) return;
-  const extraRows = r.rawFields ? `<div class="bab">DATA LENGKAP ENTRI GOOGLE FORM</div><table class="kvt">${r.rawFields.map(([col, val]) => `<tr><td>${esc(col)}</td><td>${esc(val)}</td></tr>`).join("")}</table>` : "";
-  document.getElementById("modalTitle").textContent = `Kartu Rencana Usaha (RUK) — ${r.kelompok}`;
-  document.getElementById("modalContent").innerHTML = `
-    <div class="bab">BUKU RENCANA USAHA KELOMPOK / RUK (BAB II PERKA BRSDM 4/2019)</div>
-    <table class="kvt">
-      <tr><td>Nama Kelompok</td><td><b>${esc(r.kelompok)}</b></td></tr>
-      <tr><td>Rencana / Jenis Usaha</td><td><b>${esc(r.usaha)}</b></td></tr>
-      <tr><td>Kebutuhan Alat / Bahan</td><td>${esc(r.kebutuhan)}</td></tr>
-      <tr><td>Perkiraan Biaya</td><td><b>${rupiah(r.biaya)}</b></td></tr>
-      <tr><td>Sumber Modal</td><td>${esc(r.sumber)}</td></tr>
-      <tr><td>Tahun / Periode Pelaksanaan</td><td>${esc(r.tahun)}</td></tr>
-      <tr><td>Penanggung Jawab</td><td>${esc(r.pj)}</td></tr>
-    </table>${extraRows}`;
-  const m = document.getElementById("docModal"); m.classList.add("open"); m.setAttribute("aria-hidden", "false");
-}
-
-document.getElementById("rkBtnCetakBuku").addEventListener("click", () => {
-  const list = getFilteredRuk();
-  const totBiaya = list.reduce((s, x) => s + (x.biaya || 0), 0);
-  document.getElementById("modalTitle").textContent = `Buku Rencana Usaha Kelompok — RUK (${list.length} Rencana)`;
-  document.getElementById("modalContent").innerHTML = `
-    <div class="bab">REKAPITULASI RENCANA USAHA KELOMPOK / RUK (PERKA BRSDM 4/2019)</div>
-    <table class="kvt">
-      <tr><td>Total Rencana Usaha</td><td><b>${list.length} Rencana</b></td></tr>
-      <tr><td>Total Perkiraan Kebutuhan Biaya</td><td><b>${rupiah(totBiaya)}</b></td></tr>
-    </table>
-    <div class="bab">RINCIAN BUKU RENCANA USAHA KELOMPOK (RUK)</div>
-    <table class="doct">
-      <thead><tr><th>No</th><th>Kelompok</th><th>Rencana Usaha</th><th>Kebutuhan / Rincian</th><th>Biaya (Rp)</th><th>Sumber Modal</th><th>Tahun</th><th>PJ</th></tr></thead>
-      <tbody>${list.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.kelompok)}</td><td>${esc(r.usaha)}</td><td>${esc(r.kebutuhan)}</td><td>${rupiah(r.biaya)}</td><td>${esc(r.sumber)}</td><td>${esc(r.tahun)}</td><td>${esc(r.pj)}</td></tr>`).join("")}</tbody>
-    </table>`;
-  const m = document.getElementById("docModal"); m.classList.add("open"); m.setAttribute("aria-hidden", "false");
-});
-
-document.querySelectorAll("#ruk th.sort").forEach(th => {
-  th.addEventListener("click", () => {
-    const f = th.dataset.sort, sel = document.getElementById("rkSortBy");
-    sel.value = (sel.value === `${f}-asc`) ? `${f}-desc` : `${f}-asc`;
-    renderRuk();
-  });
-});
-["rkSearch", "rkFilterKelompok", "rkFilterSumber", "rkFilterTahun", "rkSortBy"].forEach(id => {
-  document.getElementById(id).addEventListener(id === "rkSearch" ? "input" : "change", renderRuk);
-});
-document.getElementById("rkBtnReset").addEventListener("click", () => {
-  document.getElementById("rkSearch").value = "";
-  document.getElementById("rkFilterKelompok").value = "";
-  document.getElementById("rkFilterSumber").value = "";
-  document.getElementById("rkFilterTahun").value = "";
-  document.getElementById("rkSortBy").value = "no-asc";
-  renderRuk();
-});
-
 /* ==================== LOGIKA HALAMAN DATA ANGGOTA KELOMPOK ==================== */
 const FALLBACK_ANGGOTA = [
   {nama:"Wiwik Kusumawati",kelompok:"Poklahsar Windy Sekumpul",jabatan:"Ketua",pend:"SMA/SMK",hp:"Jl. Sekumpul RT 03 / 0812-5100-1122"},
@@ -2787,474 +2327,6 @@ document.getElementById("kmBtnReset").addEventListener("click", () => {
   renderKomoditas();
 });
 
-/* ==================== LOGIKA HALAMAN INVENTARIS & KEPUASAN ==================== */
-const FALLBACK_INVENTARIS = [
-  {nama:"Freezer Box 300L",kelompok:"Poklahsar Windy Sekumpul",jumlah:2,kondisi:"Baik",tahun:"2021",nilai:4500000,sumber:"Bantuan Pemerintah"},
-  {nama:"Mesin Spinner Peniris Abon",kelompok:"Poklahsar Windy Sekumpul",jumlah:1,kondisi:"Baik",tahun:"2022",nilai:3200000,sumber:"Swadaya"},
-  {nama:"Timbangan Digital 30 Kg",kelompok:"Poklahsar Berkat Sejahtera",jumlah:2,kondisi:"Baik",tahun:"2020",nilai:850000,sumber:"Swadaya"},
-  {nama:"Mesin Vacuum Sealer",kelompok:"Poklahsar Maju Bersama",jumlah:2,kondisi:"Baik",tahun:"2022",nilai:2400000,sumber:"Bantuan Pemerintah"},
-  {nama:"Wajan Penggorengan Besar & Kompor",kelompok:"POKLASAR AL KHALIFI",jumlah:3,kondisi:"Rusak Ringan",tahun:"2019",nilai:1500000,sumber:"Swadaya"},
-  {nama:"Mesin Sealer Kemasan Kontinu",kelompok:"POKLAHSAR KAMILAH",jumlah:2,kondisi:"Baik",tahun:"2023",nilai:3800000,sumber:"Bantuan Pemerintah"}
-];
-const FALLBACK_KEPUASAN = [
-  {nama:"Wiwik Kusumawati",kelompok:"Poklahsar Windy Sekumpul",jabatan:"Ketua",aspek:"Pelayanan Kelompok",skor:5,saran:"Pelayanan baik, perlu tambahan variasi kemasan"},
-  {nama:"Rina Marlina",kelompok:"Poklahsar Windy Sekumpul",jabatan:"Sekretaris",aspek:"Administrasi & Keuangan",skor:5,saran:"Pencatatan digital sangat membantu kelompok"},
-  {nama:"Siti Aminah",kelompok:"Poklahsar Windy Sekumpul",jabatan:"Bendahara",aspek:"Sarana & Inventaris",skor:4,saran:"Peralatan produksi cukup memadai"},
-  {nama:"Sugianoor",kelompok:"Poklahsar Berkat Sejahtera",jabatan:"Ketua",aspek:"Pemasaran",skor:4,saran:"Perlu perluasan promosi di media sosial"},
-  {nama:"Marlina",kelompok:"Poklahsar Maju Bersama",jabatan:"Ketua",aspek:"Pengolahan & Mutu",skor:5,saran:"Kualitas olahan ikan terjaga dengan baik"},
-  {nama:"Siti Rahmah",kelompok:"POKLASAR AL KHALIFI",jabatan:"Ketua",aspek:"Sarana & Inventaris",skor:4,saran:"Perlu peremajaan alat penggorengan"},
-  {nama:"Nurhayani",kelompok:"POKLAHSAR KAMILAH",jabatan:"Ketua",aspek:"Pemasaran",skor:5,saran:"Omzet dan mitra pemasaran terus meningkat"}
-];
-
-let ivTab = "inventaris";
-let allInvRows = [], allKepRows = [];
-let localAddedInv = [], localAddedKep = [];
-try { localAddedInv = JSON.parse(localStorage.getItem("poklahsar_inventaris_local") || "[]") || []; } catch (_) {}
-try { localAddedKep = JSON.parse(localStorage.getItem("poklahsar_kepuasan_local") || "[]") || []; } catch (_) {}
-
-function ivKeys(tab){
-  const t = tab || ivTab;
-  return t === "kepuasan"
-    ? {judul:"Tingkat Kepuasan", gform:"KEP_GFORM_URL", pub:"KEP_SHEET_PUB_URL", sid:"KEP_SHEET_ID", gid:"KEP_GID", looker:"KEP_LOOKER_URL"}
-    : {judul:"Inventaris Barang", gform:"INV_GFORM_URL", pub:"INV_SHEET_PUB_URL", sid:"INV_SHEET_ID", gid:"INV_GID", looker:"INV_LOOKER_URL"};
-}
-function ivCleanSheetId(val){
-  const s = String(val || "").trim();
-  if (!s || s.includes("/d/e/")) return "";
-  const m = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-  return m ? m[1] : s;
-}
-function ivToLookerEmbed(url){
-  const s = String(url || "").trim();
-  if (!s) return "";
-  const u = s.replace("https://datastudio.google.com/", "https://lookerstudio.google.com/");
-  return u.includes("/embed/") ? u : u.replace("/reporting/", "/embed/reporting/");
-}
-
-function renderIvPanelBody(panelId){
-  const k = ivKeys(ivTab);
-  if (panelId === "ivGformPanel") {
-    const isKep = ivTab === "kepuasan";
-    document.getElementById("ivGformTitle").textContent = `Input ${k.judul} (Google Form & Input Cepat)`;
-    document.getElementById("ivQuickFormInv").style.display = isKep ? "none" : "grid";
-    document.getElementById("ivQuickFormKep").style.display = isKep ? "grid" : "none";
-    const b = document.getElementById("ivGformBody"), t = document.getElementById("ivGformTab");
-    const gf = CONFIG[k.gform];
-    if (gf) {
-      t.href = gf; t.style.display = "inline-flex";
-      if (/forms\.gle\//i.test(gf)) {
-        b.innerHTML = `<div class="empty-box" style="padding:16px">Google Form <b>${esc(k.judul)}</b> siap diisi.<br><br><a class="btn btn-pri btn-sm" href="${esc(gf)}" target="_blank" rel="noopener">Buka Google Form ${esc(k.judul)} ↗</a><p style="margin-top:8px;font-size:12px">Atau langsung isi lewat <b>Form Input Cepat</b> di bawah ini.</p></div>`;
-      } else {
-        const emb = gf.split("?")[0].replace(/\/edit$/, "/viewform") + "?embedded=true";
-        b.innerHTML = `<iframe class="embed-frame" src="${esc(emb)}" title="Google Form ${esc(k.judul)}"></iframe>`;
-      }
-    } else {
-      t.style.display = "none";
-      b.innerHTML = `<div class="empty-box" style="padding:14px">Link Google Form <b>${esc(k.judul)}</b> belum diisi. Anda tetap bisa input lewat <b>Form Input Cepat</b> di bawah!</div>`;
-    }
-  } else if (panelId === "ivSheetPanel") {
-    document.getElementById("ivSheetTitle").textContent = `Hasil GForm ${k.judul} (Google Spreadsheet)`;
-    const b = document.getElementById("ivSheetBody"), t = document.getElementById("ivSheetTab");
-    const pub = CONFIG[k.pub], sid = ivCleanSheetId(CONFIG[k.sid]), gid = CONFIG[k.gid] || "0";
-    if (pub) {
-      t.href = pub.split("?")[0]; t.style.display = "inline-flex";
-      b.innerHTML = `<iframe class="embed-frame" src="${esc(pub)}" title="Spreadsheet ${esc(k.judul)}"></iframe>`;
-    } else if (sid) {
-      t.href = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sid)}/edit?usp=sharing#gid=${encodeURIComponent(gid)}`;
-      t.style.display = "inline-flex";
-      b.innerHTML = `<iframe class="embed-frame" src="https://docs.google.com/spreadsheets/d/${encodeURIComponent(sid)}/preview#gid=${encodeURIComponent(gid)}" title="Spreadsheet ${esc(k.judul)}"></iframe>`;
-    } else {
-      t.style.display = "none";
-      b.innerHTML = `<div class="empty-box">Link Google Spreadsheet <b>${esc(k.judul)}</b> belum diisi di <code>CONFIG</code>.</div>`;
-    }
-  } else if (panelId === "ivLookerPanel") {
-    document.getElementById("ivLookerTitle").textContent = `Dashboard Looker Studio — ${k.judul}`;
-    const b = document.getElementById("ivLookerBody"), t = document.getElementById("ivLookerTab");
-    const lookerEmb = ivToLookerEmbed(CONFIG[k.looker]);
-    if (lookerEmb) {
-      t.href = lookerEmb.replace("/embed/", "/"); t.style.display = "inline-flex";
-      b.innerHTML = `<iframe class="embed-frame" src="${esc(lookerEmb)}" title="Dashboard Looker Studio ${esc(k.judul)}" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>`;
-    } else {
-      t.style.display = "none";
-      b.innerHTML = `<div class="empty-box">Link Looker Studio <b>${esc(k.judul)}</b> belum diisi di <code>CONFIG</code>.</div>`;
-    }
-  }
-}
-
-function toggleIvExtra(panelId){
-  const panels = ["ivGformPanel", "ivSheetPanel", "ivLookerPanel"];
-  const target = panelId ? document.getElementById(panelId) : null;
-  const shouldOpen = target && target.style.display === "none";
-  panels.forEach(id => { document.getElementById(id).style.display = "none"; });
-  if (!shouldOpen) return;
-  renderIvPanelBody(panelId);
-  target.style.display = "block";
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-document.getElementById("ivBtnGform").addEventListener("click", () => toggleIvExtra("ivGformPanel"));
-document.getElementById("ivBtnHasil").addEventListener("click", () => toggleIvExtra("ivSheetPanel"));
-document.getElementById("ivBtnLooker").addEventListener("click", () => toggleIvExtra("ivLookerPanel"));
-document.getElementById("ivBtnReload").addEventListener("click", loadIvData);
-document.getElementById("ivBtnBack").onclick = backToMenu;
-(function(){ const li = document.getElementById("linkInventaris"); if (li) li.onclick = e => { e.preventDefault(); location.hash = "#inventaris"; }; })();
-
-function skorToLabel(skor){
-  if (skor >= 4.5) return "Sangat Puas";
-  if (skor >= 3.5) return "Puas";
-  if (skor >= 2.5) return "Cukup Puas";
-  if (skor >= 1.5) return "Kurang Puas";
-  return "Tidak Puas";
-}
-function textToSkor(val){
-  const s = String(val || "").trim();
-  if (!s) return 0;
-  if (/sangat\s*puas/i.test(s)) return 5;
-  if (/kurang\s*puas/i.test(s)) return 2;
-  if (/tidak\s*puas/i.test(s)) return 1;
-  if (/cukup/i.test(s)) return 3;
-  if (/puas/i.test(s)) return 4;
-  const m = s.match(/[1-5](?:[.,]\d+)?/);
-  return m ? Math.min(5, Math.max(1, parseFloat(m[0].replace(",", ".")))) : 0;
-}
-function extractKepuasanSkor(raw){
-  const direct = pick(raw, ["skor", "nilai kepuasan", "tingkat kepuasan", "penilaian", "rating"]);
-  if (direct) { const v = textToSkor(direct); if (v) return v; }
-  const vals = Object.keys(raw)
-    .filter(k => k !== "_fromSheet" && !/timestamp|waktu|nama|kelompok|jabatan|aspek|saran|masukan|hp|alamat/i.test(k))
-    .map(k => textToSkor(raw[k])).filter(v => v > 0);
-  return vals.length ? Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2)) : 4;
-}
-
-function normInventaris(raw, idx, localIdx){
-  const fb = !raw._fromSheet;
-  const nama = fb ? raw.nama : (pick(raw, ["nama barang", "nama alat", "barang", "alat", "inventaris", "jenis barang"]) || `Barang #${idx + 1}`);
-  const kelompok = fb ? raw.kelompok : (pick(raw, ["nama poklahsar", "nama kelompok", "kelompok", "asal"]) || "-");
-  const jumlah = fb ? (Number(raw.jumlah) || 1) : (parseInt(String(pick(raw, ["jumlah", "unit", "qty", "banyak"]) || "1").replace(/\D/g, ""), 10) || 1);
-  const konRaw = fb ? raw.kondisi : (pick(raw, ["kondisi", "keadaan", "status"]) || "Baik");
-  const kondisi = /berat/i.test(konRaw) ? "Rusak Berat" : /ringan|sedang/i.test(konRaw) ? "Rusak Ringan" : "Baik";
-  const tahun = fb ? (raw.tahun || "-") : (pick(raw, ["tahun", "pengadaan", "tanggal"]) || "-");
-  const nilai = fb ? (Number(raw.nilai) || 0) : (Number(String(pick(raw, ["nilai", "harga", "nominal"]) || "0").replace(/[^\d]/g, "")) || 0);
-  const sumber = fb ? (raw.sumber || "Swadaya") : (pick(raw, ["sumber", "asal barang", "pendanaan"]) || "Swadaya");
-  return { id: idx + 1, localIdx: typeof localIdx === "number" ? localIdx : -1, nama, kelompok, jumlah, kondisi, tahun, nilai, sumber };
-}
-
-function normKepuasan(raw, idx, localIdx){
-  const fb = !raw._fromSheet;
-  let nama = fb ? raw.nama : "";
-  if (!fb) {
-    const ks = Object.keys(raw);
-    const nk = ks.find(k => /nama\s*(responden|anggota|lengkap)/i.test(k) && String(raw[k]).trim())
-            || ks.find(k => /nama/i.test(k) && !/kelompok|poklahsar|poklasar/i.test(k) && String(raw[k]).trim());
-    nama = nk ? String(raw[nk]).trim() : `Responden #${idx + 1}`;
-  }
-  const kelompok = fb ? raw.kelompok : (pick(raw, ["nama poklahsar", "nama kelompok", "kelompok", "asal"]) || "-");
-  const jabatan = fb ? (raw.jabatan || "Anggota") : (pick(raw, ["jabatan", "peran"]) || "Anggota");
-  const aspek = fb ? (raw.aspek || "Pelayanan Kelompok") : (pick(raw, ["aspek", "bidang", "layanan", "kategori"]) || "Pelayanan Kelompok");
-  const skor = fb ? (Number(raw.skor) || 4) : extractKepuasanSkor(raw);
-  const saran = fb ? (raw.saran || "-") : (pick(raw, ["saran", "masukan", "komentar", "kritik", "catatan"]) || "-");
-  return { id: idx + 1, localIdx: typeof localIdx === "number" ? localIdx : -1, nama, kelompok, jabatan, aspek, skor, kategori: skorToLabel(skor), saran };
-}
-
-function setupIvControls(){
-  const isKep = ivTab === "kepuasan";
-  document.getElementById("ivBtnGform").textContent = isKep ? "+ Isi Google Form Kepuasan" : "+ Isi Google Form Inventaris";
-  document.getElementById("ivTableTitle").textContent = isKep ? "Tabel Sortasi Tingkat Kepuasan Anggota" : "Tabel Sortasi Inventaris Barang";
-  document.getElementById("ivTableDesc").innerHTML = isKep
-    ? "Klik judul kolom untuk sortir (▲▼) atau gunakan filter di bawah. Output otomatis ke <b>Kartu Survei</b> &amp; <b>Laporan Kepuasan</b>."
-    : "Klik judul kolom untuk sortir (▲▼) atau gunakan filter di bawah. Output otomatis ke <b>Kartu Inventaris</b> &amp; <b>Buku Inventaris (Bab II)</b>.";
-  document.getElementById("ivBtnCetakBuku").textContent = isKep ? "🖨 Output Rekap Kepuasan (Bab II)" : "🖨 Output Buku Inventaris (Bab II)";
-  document.getElementById("ivSearch").placeholder = isKep ? "Cari nama responden, kelompok, aspek, atau saran..." : "Cari nama barang, kelompok, tahun, atau sumber...";
-
-  const rows = isKep ? allKepRows : allInvRows;
-  const selKel = document.getElementById("ivFilterKelompok"), prevKel = selKel.value;
-  const uniqKel = [...new Set(rows.map(r => r.kelompok).filter(x => x && x !== "-"))].sort();
-  selKel.innerHTML = `<option value="">Semua Kelompok</option>` + uniqKel.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
-  if (uniqKel.includes(prevKel)) selKel.value = prevKel;
-
-  const selA = document.getElementById("ivFilterA"), prevA = selA.value;
-  const selB = document.getElementById("ivFilterB"), prevB = selB.value;
-  if (isKep) {
-    selA.innerHTML = `<option value="">Semua Tingkat Kepuasan</option><option value="Sangat Puas">Sangat Puas</option><option value="Puas">Puas</option><option value="Cukup Puas">Cukup Puas</option><option value="Kurang Puas">Kurang Puas</option><option value="Tidak Puas">Tidak Puas</option>`;
-    const uniqAspek = [...new Set(rows.map(r => r.aspek).filter(Boolean))].sort();
-    selB.innerHTML = `<option value="">Semua Aspek Penilaian</option>` + uniqAspek.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
-    document.getElementById("ivSortBy").innerHTML = `<option value="no-asc">Urut: Default</option><option value="nama-asc">Sortir: Responden (A-Z)</option><option value="nama-desc">Sortir: Responden (Z-A)</option><option value="kelompok-asc">Sortir: Kelompok (A-Z)</option><option value="aspek-asc">Sortir: Aspek (A-Z)</option><option value="skor-desc">Sortir: Skor (Tertinggi)</option><option value="skor-asc">Sortir: Skor (Terendah)</option>`;
-    document.getElementById("ivTableHead").innerHTML = `<tr><th>No</th><th class="sort" data-sort="nama">Nama Responden ⇅</th><th class="sort" data-sort="kelompok">Kelompok ⇅</th><th>Jabatan</th><th class="sort" data-sort="aspek">Aspek Penilaian ⇅</th><th class="sort" data-sort="skor">Skor &amp; Kategori ⇅</th><th>Saran / Masukan</th><th>Output</th></tr>`;
-  } else {
-    selA.innerHTML = `<option value="">Semua Kondisi</option><option value="Baik">Baik</option><option value="Rusak Ringan">Rusak Ringan</option><option value="Rusak Berat">Rusak Berat</option>`;
-    const uniqSumber = [...new Set(rows.map(r => r.sumber).filter(Boolean))].sort();
-    selB.innerHTML = `<option value="">Semua Sumber Dana</option>` + uniqSumber.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
-    document.getElementById("ivSortBy").innerHTML = `<option value="no-asc">Urut: Default</option><option value="nama-asc">Sortir: Nama Barang (A-Z)</option><option value="nama-desc">Sortir: Nama Barang (Z-A)</option><option value="kelompok-asc">Sortir: Kelompok (A-Z)</option><option value="kondisi-asc">Sortir: Kondisi</option><option value="nilai-desc">Sortir: Nilai (Tertinggi)</option><option value="nilai-asc">Sortir: Nilai (Terendah)</option>`;
-    document.getElementById("ivTableHead").innerHTML = `<tr><th>No</th><th class="sort" data-sort="nama">Nama Barang / Alat ⇅</th><th class="sort" data-sort="kelompok">Kelompok ⇅</th><th>Jumlah</th><th class="sort" data-sort="kondisi">Kondisi ⇅</th><th>Tahun &amp; Sumber</th><th class="sort" data-sort="nilai">Nilai Aset ⇅</th><th>Output</th></tr>`;
-  }
-  if ([...selA.options].some(o => o.value === prevA)) selA.value = prevA;
-  if ([...selB.options].some(o => o.value === prevB)) selB.value = prevB;
-}
-
-async function loadIvData(){
-  const st = document.getElementById("ivSyncStatus"), lu = document.getElementById("ivLastUpdate");
-  const k = ivKeys(ivTab), isKep = ivTab === "kepuasan";
-  let baseRows = isKep ? FALLBACK_KEPUASAN : FALLBACK_INVENTARIS;
-  const sid = ivCleanSheetId(CONFIG[k.sid]), purl = CONFIG[k.pub], gid = CONFIG[k.gid] || "0";
-  try {
-    if (sid || purl) {
-      st.innerHTML = `<span class="dot" style="background:#0b5ed7"></span>Mengambil data terbaru dari Google Sheets...`;
-      const rows = await fetchSheetRows(sid, gid, purl);
-      if (rows && rows.length) {
-        baseRows = rows;
-        const extra = isKep ? localAddedKep.length : localAddedInv.length;
-        st.innerHTML = `<span class="dot"></span>Terhubung Live Google Sheets (${rows.length + extra} data ${k.judul})`;
-      } else {
-        st.innerHTML = `<span class="dot" style="background:#f59e0b"></span>Sheet ${esc(k.judul)} masih kosong · Menampilkan data contoh + Input Cepat`;
-      }
-    } else {
-      st.innerHTML = `<span class="dot" style="background:#f59e0b"></span>Mode Siap Input/Output · Isi <code>CONFIG.${k.sid}</code> untuk sinkron Google Sheets`;
-    }
-  } catch (_) {
-    st.innerHTML = `<span class="dot" style="background:#dc2626"></span>Gagal baca Sheets ${esc(k.judul)} (pastikan Share = Siapa saja yang memiliki link → Pengelihat).`;
-  }
-  if (isKep) {
-    const b = baseRows.map((r, i) => normKepuasan(r, i, -1));
-    const l = localAddedKep.map((r, i) => normKepuasan(r, b.length + i, i));
-    allKepRows = [...b, ...l];
-  } else {
-    const b = baseRows.map((r, i) => normInventaris(r, i, -1));
-    const l = localAddedInv.map((r, i) => normInventaris(r, b.length + i, i));
-    allInvRows = [...b, ...l];
-  }
-  setupIvControls();
-  lu.textContent = "Diperbarui: " + new Date().toLocaleTimeString("id-ID");
-  renderIvData();
-}
-
-function getFilteredIvData(){
-  const isKep = ivTab === "kepuasan";
-  const rows = isKep ? allKepRows : allInvRows;
-  const qv = document.getElementById("ivSearch").value.trim().toLowerCase();
-  const fk = document.getElementById("ivFilterKelompok").value;
-  const fa = document.getElementById("ivFilterA").value;
-  const fb = document.getElementById("ivFilterB").value;
-  const [field, dir] = document.getElementById("ivSortBy").value.split("-");
-  const list = rows.filter(r => {
-    const hay = isKep
-      ? `${r.nama} ${r.kelompok} ${r.jabatan} ${r.aspek} ${r.kategori} ${r.saran}`.toLowerCase()
-      : `${r.nama} ${r.kelompok} ${r.kondisi} ${r.tahun} ${r.sumber}`.toLowerCase();
-    const okA = !fa || (isKep ? r.kategori === fa : r.kondisi === fa);
-    const okB = !fb || (isKep ? r.aspek === fb : r.sumber === fb);
-    return (!qv || hay.includes(qv)) && (!fk || r.kelompok === fk) && okA && okB;
-  });
-  if (field !== "no") {
-    list.sort((a, b) => {
-      const cmp = (field === "nilai" || field === "skor" || field === "jumlah")
-        ? (a[field] - b[field])
-        : String(a[field] || "").localeCompare(String(b[field]), "id");
-      return dir === "desc" ? -cmp : cmp;
-    });
-  }
-  return list;
-}
-
-function renderIvData(){
-  const isKep = ivTab === "kepuasan";
-  const list = getFilteredIvData();
-  if (isKep) {
-    const avg = list.length ? (list.reduce((s, x) => s + x.skor, 0) / list.length) : 0;
-    const puasCnt = list.filter(x => x.skor >= 3.5).length;
-    const pct = list.length ? Math.round((puasCnt / list.length) * 100) : 0;
-    document.getElementById("ivKpi1Label").textContent = "Total Responden Survei";
-    document.getElementById("ivKpi1Val").textContent = `${list.length} Responden`;
-    document.getElementById("ivKpi1Sub").textContent = "Sesuai filter aktif saat ini";
-    document.getElementById("ivKpi2Label").textContent = "Rata-rata Skor Kepuasan";
-    document.getElementById("ivKpi2Val").textContent = `${avg.toFixed(2)} / 5.00`;
-    document.getElementById("ivKpi2Sub").textContent = list.length ? `Kategori: ${skorToLabel(avg)}` : "Belum ada responden";
-    document.getElementById("ivKpi3Label").textContent = "Tingkat Kepuasan Anggota";
-    document.getElementById("ivKpi3Val").textContent = `${pct}% Puas`;
-    document.getElementById("ivKpi3Sub").textContent = `Puas & Sangat Puas: ${puasCnt} dari ${list.length}`;
-
-    document.getElementById("ivTableBody").innerHTML = list.length ? list.map((r, i) => `<tr>
-      <td>${i + 1}</td>
-      <td><strong>${esc(r.nama)}</strong></td>
-      <td>${esc(r.kelompok)}</td>
-      <td>${esc(r.jabatan)}</td>
-      <td>${esc(r.aspek)}</td>
-      <td><b>${r.skor} / 5</b><br><span class="bdg ${r.skor >= 4 ? "b3" : r.skor >= 3 ? "b2" : "b1"}">${esc(r.kategori)}</span></td>
-      <td>${esc(r.saran)}</td>
-      <td><div class="dbtns"><button class="btn btn-pri btn-sm" type="button" onclick="openIvCard(${r.id})">Kartu</button>${r.localIdx >= 0 ? `<button class="btn btn-soft btn-sm" type="button" title="Hapus input lokal" onclick="deleteLocalIv(${r.localIdx})">✕</button>` : ""}</div></td>
-    </tr>`).join("") : `<tr><td colspan="8" style="text-align:center;padding:24px;color:#5b6b82">Tidak ada data survei kepuasan sesuai filter.</td></tr>`;
-  } else {
-    const totUnit = list.reduce((s, x) => s + x.jumlah, 0);
-    const baikCnt = list.filter(x => x.kondisi === "Baik").length;
-    const totNilai = list.reduce((s, x) => s + x.nilai, 0);
-    document.getElementById("ivKpi1Label").textContent = "Total Item Inventaris";
-    document.getElementById("ivKpi1Val").textContent = `${list.length} Item`;
-    document.getElementById("ivKpi1Sub").textContent = "Sesuai filter aktif saat ini";
-    document.getElementById("ivKpi2Label").textContent = "Total Unit & Kondisi Baik";
-    document.getElementById("ivKpi2Val").textContent = `${totUnit} Unit`;
-    document.getElementById("ivKpi2Sub").textContent = `Kondisi Baik: ${baikCnt} dari ${list.length} item`;
-    document.getElementById("ivKpi3Label").textContent = "Estimasi Nilai Inventaris";
-    document.getElementById("ivKpi3Val").textContent = rupiah(totNilai);
-    document.getElementById("ivKpi3Sub").textContent = "Akumulasi nilai barang/alat kelompok";
-
-    document.getElementById("ivTableBody").innerHTML = list.length ? list.map((r, i) => `<tr>
-      <td>${i + 1}</td>
-      <td><strong>${esc(r.nama)}</strong></td>
-      <td>${esc(r.kelompok)}</td>
-      <td><b>${r.jumlah} Unit</b></td>
-      <td><span class="bdg ${r.kondisi === "Baik" ? "b3" : r.kondisi === "Rusak Ringan" ? "b2" : "b1"}">${esc(r.kondisi)}</span></td>
-      <td>${esc(r.tahun)}<br><small style="color:#5b6b82">${esc(r.sumber)}</small></td>
-      <td><b>${rupiah(r.nilai)}</b></td>
-      <td><div class="dbtns"><button class="btn btn-pri btn-sm" type="button" onclick="openIvCard(${r.id})">Kartu</button>${r.localIdx >= 0 ? `<button class="btn btn-soft btn-sm" type="button" title="Hapus input lokal" onclick="deleteLocalIv(${r.localIdx})">✕</button>` : ""}</div></td>
-    </tr>`).join("") : `<tr><td colspan="8" style="text-align:center;padding:24px;color:#5b6b82">Tidak ada data inventaris barang sesuai filter.</td></tr>`;
-  }
-}
-
-function deleteLocalIv(localIdx){
-  if (ivTab === "kepuasan") {
-    localAddedKep.splice(localIdx, 1);
-    try { localStorage.setItem("poklahsar_kepuasan_local", JSON.stringify(localAddedKep)); } catch (_) {}
-  } else {
-    localAddedInv.splice(localIdx, 1);
-    try { localStorage.setItem("poklahsar_inventaris_local", JSON.stringify(localAddedInv)); } catch (_) {}
-  }
-  loadIvData();
-}
-
-document.getElementById("ivQuickFormInv").addEventListener("submit", function(e){
-  e.preventDefault();
-  localAddedInv.push({
-    nama: document.getElementById("ivfNama").value.trim(),
-    kelompok: document.getElementById("ivfKelompok").value.trim(),
-    jumlah: parseInt(document.getElementById("ivfJumlah").value, 10) || 1,
-    kondisi: document.getElementById("ivfKondisi").value,
-    tahun: document.getElementById("ivfTahun").value.trim() || "-",
-    nilai: Number(document.getElementById("ivfNilai").value) || 0,
-    sumber: document.getElementById("ivfSumber").value
-  });
-  try { localStorage.setItem("poklahsar_inventaris_local", JSON.stringify(localAddedInv)); } catch (_) {}
-  this.reset();
-  loadIvData();
-});
-
-document.getElementById("ivQuickFormKep").addEventListener("submit", function(e){
-  e.preventDefault();
-  localAddedKep.push({
-    nama: document.getElementById("kpfNama").value.trim(),
-    kelompok: document.getElementById("kpfKelompok").value.trim(),
-    jabatan: document.getElementById("kpfJabatan").value,
-    aspek: document.getElementById("kpfAspek").value,
-    skor: Number(document.getElementById("kpfSkor").value) || 4,
-    saran: document.getElementById("kpfSaran").value.trim() || "-"
-  });
-  try { localStorage.setItem("poklahsar_kepuasan_local", JSON.stringify(localAddedKep)); } catch (_) {}
-  this.reset();
-  loadIvData();
-});
-
-function openIvCard(id){
-  const isKep = ivTab === "kepuasan";
-  const r = (isKep ? allKepRows : allInvRows).find(x => x.id === id);
-  if (!r) return;
-  if (isKep) {
-    document.getElementById("modalTitle").textContent = `Kartu Survei Kepuasan — ${r.nama}`;
-    document.getElementById("modalContent").innerHTML = `
-      <div class="bab">DATA SURVEI TINGKAT KEPUASAN ANGGOTA (POKLAHSAR)</div>
-      <table class="kvt">
-        <tr><td>Nama Responden</td><td><b>${esc(r.nama)}</b></td></tr>
-        <tr><td>Kelompok</td><td>${esc(r.kelompok)}</td></tr>
-        <tr><td>Jabatan</td><td>${esc(r.jabatan)}</td></tr>
-        <tr><td>Aspek Penilaian</td><td>${esc(r.aspek)}</td></tr>
-        <tr><td>Skor &amp; Kategori</td><td><b>${r.skor} / 5 (${esc(r.kategori)})</b></td></tr>
-        <tr><td>Saran / Masukan</td><td>${esc(r.saran)}</td></tr>
-      </table>`;
-  } else {
-    document.getElementById("modalTitle").textContent = `Kartu Inventaris Barang — ${r.nama}`;
-    document.getElementById("modalContent").innerHTML = `
-      <div class="bab">BUKU INVENTARIS BARANG / ALAT (BAB II PERKA BRSDM 4/2019)</div>
-      <table class="kvt">
-        <tr><td>Nama Barang / Alat</td><td><b>${esc(r.nama)}</b></td></tr>
-        <tr><td>Kelompok Pemilik</td><td>${esc(r.kelompok)}</td></tr>
-        <tr><td>Jumlah Unit</td><td>${r.jumlah} Unit</td></tr>
-        <tr><td>Kondisi Barang</td><td>${esc(r.kondisi)}</td></tr>
-        <tr><td>Tahun Pengadaan</td><td>${esc(r.tahun)}</td></tr>
-        <tr><td>Sumber Pengadaan</td><td>${esc(r.sumber)}</td></tr>
-        <tr><td>Perkiraan Nilai Aset</td><td><b>${rupiah(r.nilai)}</b></td></tr>
-      </table>`;
-  }
-  const m = document.getElementById("docModal"); m.classList.add("open"); m.setAttribute("aria-hidden", "false");
-}
-
-document.getElementById("ivBtnCetakBuku").addEventListener("click", () => {
-  const isKep = ivTab === "kepuasan";
-  const list = getFilteredIvData();
-  if (isKep) {
-    const avg = list.length ? (list.reduce((s, x) => s + x.skor, 0) / list.length) : 0;
-    const puasCnt = list.filter(x => x.skor >= 3.5).length;
-    const pct = list.length ? Math.round((puasCnt / list.length) * 100) : 0;
-    document.getElementById("modalTitle").textContent = `Rekapitulasi Tingkat Kepuasan (${list.length} Responden)`;
-    document.getElementById("modalContent").innerHTML = `
-      <div class="bab">RINGKASAN HASIL SURVEI TINGKAT KEPUASAN ANGGOTA</div>
-      <table class="kvt">
-        <tr><td>Total Responden</td><td><b>${list.length} Orang</b></td></tr>
-        <tr><td>Rata-rata Skor Kepuasan</td><td><b>${avg.toFixed(2)} / 5.00</b> (${skorToLabel(avg)})</td></tr>
-        <tr><td>Persentase Puas &amp; Sangat Puas</td><td><b>${pct}%</b> (${puasCnt} dari ${list.length} responden)</td></tr>
-      </table>
-      <div class="bab">RINCIAN JAWABAN RESPONDEN TINGKAT KEPUASAN</div>
-      <table class="doct">
-        <thead><tr><th>No</th><th>Responden</th><th>Kelompok</th><th>Jabatan</th><th>Aspek</th><th>Skor</th><th>Kategori</th><th>Saran</th></tr></thead>
-        <tbody>${list.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.nama)}</td><td>${esc(r.kelompok)}</td><td>${esc(r.jabatan)}</td><td>${esc(r.aspek)}</td><td>${r.skor}/5</td><td>${esc(r.kategori)}</td><td>${esc(r.saran)}</td></tr>`).join("")}</tbody>
-      </table>`;
-  } else {
-    const totUnit = list.reduce((s, x) => s + x.jumlah, 0);
-    const totNilai = list.reduce((s, x) => s + x.nilai, 0);
-    document.getElementById("modalTitle").textContent = `Buku Inventaris Barang/Alat (${list.length} Item)`;
-    document.getElementById("modalContent").innerHTML = `
-      <div class="bab">REKAPITULASI BUKU INVENTARIS BARANG/ALAT (BAB II PERKA BRSDM 4/2019)</div>
-      <table class="kvt">
-        <tr><td>Total Jenis Barang / Alat</td><td><b>${list.length} Item</b> (${totUnit} Unit)</td></tr>
-        <tr><td>Kondisi Baik / Rusak Ringan / Rusak Berat</td><td>${list.filter(x=>x.kondisi==="Baik").length} / ${list.filter(x=>x.kondisi==="Rusak Ringan").length} / ${list.filter(x=>x.kondisi==="Rusak Berat").length}</td></tr>
-        <tr><td>Total Estimasi Nilai Inventaris</td><td><b>${rupiah(totNilai)}</b></td></tr>
-      </table>
-      <div class="bab">RINCIAN DAFTAR INVENTARIS BARANG KELOMPOK</div>
-      <table class="doct">
-        <thead><tr><th>No</th><th>Nama Barang/Alat</th><th>Kelompok</th><th>Jumlah</th><th>Kondisi</th><th>Tahun</th><th>Sumber</th><th>Nilai (Rp)</th></tr></thead>
-        <tbody>${list.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.nama)}</td><td>${esc(r.kelompok)}</td><td>${r.jumlah} Unit</td><td>${esc(r.kondisi)}</td><td>${esc(r.tahun)}</td><td>${esc(r.sumber)}</td><td>${rupiah(r.nilai)}</td></tr>`).join("")}</tbody>
-      </table>`;
-  }
-  const m = document.getElementById("docModal"); m.classList.add("open"); m.setAttribute("aria-hidden", "false");
-});
-
-document.getElementById("ivTableHead").addEventListener("click", e => {
-  const th = e.target.closest("th.sort");
-  if (!th) return;
-  const f = th.dataset.sort, sel = document.getElementById("ivSortBy");
-  sel.value = (sel.value === `${f}-asc`) ? `${f}-desc` : `${f}-asc`;
-  renderIvData();
-});
-["ivSearch", "ivFilterKelompok", "ivFilterA", "ivFilterB", "ivSortBy"].forEach(id => {
-  document.getElementById(id).addEventListener(id === "ivSearch" ? "input" : "change", renderIvData);
-});
-document.getElementById("ivBtnReset").addEventListener("click", () => {
-  document.getElementById("ivSearch").value = "";
-  document.getElementById("ivFilterKelompok").value = "";
-  document.getElementById("ivFilterA").value = "";
-  document.getElementById("ivFilterB").value = "";
-  document.getElementById("ivSortBy").value = "no-asc";
-  renderIvData();
-});
-document.querySelectorAll("#ivTabs button").forEach(b => b.addEventListener("click", () => {
-  ivTab = b.dataset.tab;
-  document.querySelectorAll("#ivTabs button").forEach(x => x.classList.toggle("active", x.dataset.tab === ivTab));
-  document.getElementById("ivSearch").value = "";
-  document.getElementById("ivFilterKelompok").value = "";
-  document.getElementById("ivFilterA").value = "";
-  document.getElementById("ivFilterB").value = "";
-  ["ivGformPanel", "ivSheetPanel", "ivLookerPanel"].forEach(id => {
-    const p = document.getElementById(id);
-    if (p.style.display !== "none") renderIvPanelBody(id);
-  });
-  loadIvData();
-}));
-
 function closeModal(){const m=document.getElementById("docModal");m.classList.remove("open");m.setAttribute("aria-hidden","true")}
 document.getElementById("btnCloseModal").addEventListener("click",closeModal);
 document.getElementById("btnPrintDoc").addEventListener("click",()=>window.print());
@@ -3282,12 +2354,10 @@ document.querySelectorAll(".tabs button").forEach(btn=>{
 syncRoute();
 setInterval(()=>{
   if(location.hash==="#pendaftaran") loadData();
-  if(location.hash==="#ruk") loadRuk();
   if(location.hash==="#hasildatakelompok") loadHasilData();
   if(location.hash==="#datadasar") loadDataDasar();
   if(location.hash==="#dataanggota") loadAnggota();
   if(location.hash==="#datakomoditas") loadKomoditas();
-  if(location.hash==="#inventaris") loadIvData();
 },CONFIG.AUTO_REFRESH_MS);
 </script>
 </body>
